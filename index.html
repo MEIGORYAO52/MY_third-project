@@ -1,0 +1,2169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BetaPulse — Первые тестеры. Качественный фидбек. Рост вашего продукта.</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Черно-белая палитра из текстового варианта */
+            --black: #000000;
+            --black-90: #0a0a0a;
+            --black-80: #111111;
+            --black-70: #1a1a1a;
+            --black-60: #222222;
+            
+            --white: #ffffff;
+            --white-95: #f5f5f5;
+            --white-90: #e5e5e5;
+            --white-80: #cccccc;
+            
+            --gray-100: #333333;
+            --gray-200: #444444;
+            --gray-300: #666666;
+            --gray-400: #888888;
+            
+            /* Акценты - черно-белые */
+            --accent-primary: var(--white);
+            --accent-secondary: var(--white-90);
+            --accent-teal: var(--white-80);
+            --accent-pink: var(--white-90);
+            
+            /* Переменные из файла style.css с адаптацией */
+            --bg-primary: var(--black);
+            --bg-secondary: var(--black-80);
+            --bg-tertiary: var(--black-70);
+            --bg-card: var(--black-70);
+            --bg-gradient-1: var(--black);
+            --bg-gradient-2: var(--black-80);
+            --bg-gradient-3: var(--black-60);
+            
+            --text-primary: var(--white-95);
+            --text-secondary: var(--white-80);
+            --text-muted: var(--gray-400);
+            --border-color: var(--black-60);
+            
+            --success: var(--white-80);
+            --warning: var(--white-80);
+            --danger: var(--white-80);
+            
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.5);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.6);
+            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.7);
+            
+            --border-radius: 16px;
+            --border-radius-sm: 10px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-primary);
+            line-height: 1.6;
+            background-color: var(--bg-primary);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Анимированный градиентный фон с ярким свечением сверху */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: 
+                radial-gradient(
+                    ellipse at top center,
+                    rgba(255, 255, 255, 0.15) 0%,
+                    rgba(255, 255, 255, 0.05) 20%,
+                    rgba(0, 0, 0, 0.3) 70%,
+                    var(--black) 100%
+                ),
+                linear-gradient(45deg, var(--black), var(--black-80), var(--black-60));
+            background-size: 300% 300%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.4;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Яркое свечение сверху */
+        .top-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 400px;
+            z-index: -1;
+            background: radial-gradient(
+                ellipse 80% 50% at 50% -20%,
+                rgba(255, 255, 255, 0.25) 0%,
+                rgba(255, 255, 255, 0.15) 30%,
+                rgba(255, 255, 255, 0.05) 60%,
+                transparent 100%
+            );
+            pointer-events: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation (адаптированный) */
+        header {
+            background-color: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--black-60);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--white);
+        }
+
+        .logo-icon {
+            margin-right: 12px;
+            font-size: 32px;
+            color: var(--white);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            font-size: 16px;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--white);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--text-primary);
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border-radius: var(--border-radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--black);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 2px solid var(--black-60);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: var(--gray-300);
+            transform: translateY(-2px);
+        }
+
+        .btn-large {
+            padding: 18px 36px;
+            font-size: 18px;
+            border-radius: 12px;
+            font-weight: 700;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--text-primary);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Hero Section (адаптированный) */
+        .hero {
+            padding: 120px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            color: var(--white);
+            letter-spacing: -1px;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-number {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        /* How It Works Section */
+        .section {
+            padding: 100px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 70px;
+            color: var(--text-primary);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title span {
+            color: var(--white);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--white);
+            border-radius: 2px;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .step-card {
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            padding: 50px 30px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+            border: 1px solid var(--black-60);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .step-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--white);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+        }
+
+        .step-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            border-color: var(--gray-300);
+        }
+
+        .step-icon {
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            color: var(--white);
+            font-size: 42px;
+            border: 2px solid var(--black-60);
+            transition: var(--transition);
+        }
+
+        .step-card:hover .step-icon {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.1);
+            border-color: var(--gray-300);
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 42px;
+            height: 42px;
+            background: var(--white);
+            color: var(--black);
+            border-radius: 50%;
+            line-height: 42px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-size: 18px;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .step-card h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .step-card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* Tabs Section (адаптированный) */
+        .tabs-section {
+            background: var(--black-80);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            margin: 40px 0;
+            padding: 80px 0;
+        }
+
+        .tabs-header {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 60px;
+            background: var(--bg-tertiary);
+            border-radius: var(--border-radius-sm);
+            padding: 8px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .tab-btn {
+            padding: 18px 40px;
+            background: transparent;
+            border: none;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            border-radius: 10px;
+            flex: 1;
+            text-align: center;
+        }
+
+        .tab-btn.active {
+            color: var(--black);
+            background: var(--white);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-panel {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .tab-image {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            height: 450px;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--black-60);
+        }
+
+        .tab-image i {
+            font-size: 120px;
+            color: var(--white);
+            opacity: 0.8;
+        }
+
+        .tab-benefits h3 {
+            font-size: 32px;
+            margin-bottom: 30px;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--border-radius-sm);
+            border-left: 4px solid var(--white);
+            transition: var(--transition);
+        }
+
+        .benefit-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateX(5px);
+        }
+
+        .benefit-icon {
+            color: var(--white);
+            font-size: 22px;
+            margin-right: 20px;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        .benefit-item strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Rating System (адаптированный) */
+        .rating-system {
+            text-align: center;
+        }
+
+        .rating-visualization {
+            max-width: 900px;
+            margin: 0 auto 60px;
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            padding: 50px 40px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--black-60);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .rating-visualization::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--white);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+        }
+
+        .rating-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-bottom: 50px;
+        }
+
+        .rating-steps::before {
+            content: '';
+            position: absolute;
+            top: 35px;
+            left: 10%;
+            width: 80%;
+            height: 6px;
+            background: var(--white);
+            z-index: 1;
+            border-radius: 3px;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .rating-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            width: 20%;
+        }
+
+        .step-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--bg-tertiary);
+            border: 4px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            transition: var(--transition);
+            font-size: 24px;
+        }
+
+        .rating-step.active .step-circle {
+            background: var(--white);
+            border-color: var(--white);
+            color: var(--black);
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .rating-step h4 {
+            font-size: 16px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .rating-step.active h4 {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .rating-badges {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50px;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid var(--black-60);
+            transition: var(--transition);
+        }
+
+        .badge:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+            border-color: var(--white);
+        }
+
+        .badge-icon {
+            color: var(--white);
+            font-size: 24px;
+        }
+
+        /* Pricing (адаптированный) */
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .pricing-card {
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            padding: 50px 40px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--black-60);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--white);
+            opacity: 0;
+            transition: var(--transition);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+        }
+
+        .pricing-card:hover::before {
+            opacity: 1;
+        }
+
+        .pricing-card.popular {
+            border-color: var(--white);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 255, 255, 0.1);
+        }
+
+        .pricing-card.popular::before {
+            opacity: 1;
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--white);
+            color: var(--black);
+            padding: 8px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .pricing-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-10px);
+            border-color: var(--gray-300);
+        }
+
+        .pricing-card.popular:hover {
+            transform: translateY(-15px);
+        }
+
+        .plan-name {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .plan-price {
+            font-size: 56px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 30px;
+            line-height: 1;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        .plan-price span {
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 40px;
+            flex-grow: 1;
+        }
+
+        .plan-features li {
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            color: var(--text-secondary);
+        }
+
+        .plan-features li i {
+            color: var(--white);
+            margin-right: 15px;
+            font-size: 18px;
+        }
+
+        /* Activity Feed (адаптированный) */
+        .activity-feed {
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            padding: 50px 40px;
+            margin-top: 60px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--black-60);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .activity-feed::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--white);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+        }
+
+        .activity-items {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--border-radius-sm);
+            border-left: 4px solid var(--white);
+            animation: slideIn 0.5s ease;
+            transition: var(--transition);
+        }
+
+        .activity-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateX(5px);
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .activity-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 24px;
+            margin-right: 25px;
+            flex-shrink: 0;
+            border: 2px solid var(--black-60);
+        }
+
+        .activity-text {
+            flex-grow: 1;
+            font-size: 18px;
+        }
+
+        .activity-text strong {
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .activity-time {
+            color: var(--text-muted);
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+
+        /* Testimonials (адаптированный) */
+        .testimonials-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .testimonial-card {
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            padding: 50px 40px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--black-60);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .testimonial-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--white);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .testimonial-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            margin-right: 25px;
+            object-fit: cover;
+            border: 3px solid var(--black-60);
+        }
+
+        .testimonial-info h4 {
+            font-size: 22px;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .testimonial-role {
+            color: var(--text-muted);
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .testimonial-badge {
+            display: inline-block;
+            background: var(--white);
+            color: var(--black);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            line-height: 1.8;
+            position: relative;
+            color: var(--text-secondary);
+            font-size: 18px;
+        }
+
+        .testimonial-text::before {
+            content: '"';
+            font-size: 80px;
+            color: rgba(255, 255, 255, 0.1);
+            position: absolute;
+            top: -40px;
+            left: -10px;
+            font-family: Georgia, serif;
+        }
+
+        /* FAQ (адаптированный) */
+        .faq-container {
+            max-width: 900px;
+            margin: 60px auto 0;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            border: 1px solid var(--black-60);
+            border-radius: var(--border-radius-sm);
+            overflow: hidden;
+            background: var(--bg-card);
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .faq-item:hover {
+            border-color: var(--gray-300);
+        }
+
+        .faq-question {
+            padding: 25px 30px;
+            background: var(--bg-card);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 18px;
+            transition: var(--transition);
+            color: var(--text-primary);
+        }
+
+        .faq-question:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .faq-question.active {
+            background: rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid var(--black-60);
+        }
+
+        .faq-icon {
+            transition: var(--transition);
+            color: var(--white);
+        }
+
+        .faq-question.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 30px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .faq-answer.active {
+            padding: 30px;
+            max-height: 500px;
+        }
+
+        /* Final CTA (адаптированный) */
+        .final-cta {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--white);
+            padding: 100px 0;
+            text-align: center;
+            border-radius: var(--border-radius);
+            margin-top: 100px;
+            border: 1px solid var(--black-60);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--white);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+        }
+
+        .final-cta h2 {
+            font-size: 42px;
+            margin-bottom: 25px;
+            color: var(--white);
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .final-cta p {
+            font-size: 20px;
+            margin-bottom: 50px;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Footer (адаптированный) */
+        footer {
+            background-color: rgba(0, 0, 0, 0.95);
+            padding: 80px 0 40px;
+            margin-top: 100px;
+            border-top: 1px solid var(--black-60);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h4 {
+            font-size: 20px;
+            margin-bottom: 30px;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 16px;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            transform: translateX(5px);
+        }
+
+        .footer-description {
+            color: var(--text-secondary);
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 20px;
+            border: 1px solid var(--black-60);
+        }
+
+        .social-icon:hover {
+            background: var(--white);
+            transform: translateY(-5px);
+            color: var(--black);
+            border-color: transparent;
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        /* Particle effects - БОЛЬШЕ точек как у PayPal */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+
+        /* Добавляем разные размеры и анимации для частиц */
+        .particle.small {
+            width: 3px;
+            height: 3px;
+            animation-duration: 25s;
+            animation-delay: 0s;
+        }
+
+        .particle.medium {
+            width: 5px;
+            height: 5px;
+            animation-duration: 20s;
+            animation-delay: 5s;
+        }
+
+        .particle.large {
+            width: 8px;
+            height: 8px;
+            animation-duration: 15s;
+            animation-delay: 10s;
+        }
+
+        /* Разные траектории движения */
+        @keyframes float {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); }
+            25% { transform: translateY(-150px) translateX(150px) rotate(90deg); }
+            50% { transform: translateY(-300px) translateX(0) rotate(180deg); }
+            75% { transform: translateY(-150px) translateX(-150px) rotate(270deg); }
+            100% { transform: translateY(0) translateX(0) rotate(360deg); }
+        }
+
+        @keyframes float2 {
+            0% { transform: translateY(100px) translateX(-100px) rotate(0deg); }
+            25% { transform: translateY(0) translateX(100px) rotate(90deg); }
+            50% { transform: translateY(100px) translateX(200px) rotate(180deg); }
+            75% { transform: translateY(200px) translateX(100px) rotate(270deg); }
+            100% { transform: translateY(100px) translateX(-100px) rotate(360deg); }
+        }
+
+        @keyframes float3 {
+            0% { transform: translateY(-100px) translateX(100px) rotate(0deg); }
+            25% { transform: translateY(0) translateX(200px) rotate(90deg); }
+            50% { transform: translateY(100px) translateX(100px) rotate(180deg); }
+            75% { transform: translateY(200px) translateX(0) rotate(270deg); }
+            100% { transform: translateY(-100px) translateX(100px) rotate(360deg); }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1100px) {
+            .steps-container,
+            .pricing-cards,
+            .testimonials-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(0, 0, 0, 0.95);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                padding: 30px;
+                border-top: 1px solid var(--black-60);
+                box-shadow: var(--shadow-lg);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 48px;
+            }
+            
+            .tab-panel {
+                grid-template-columns: 1fr;
+            }
+            
+            .rating-steps {
+                flex-direction: column;
+                align-items: center;
+                gap: 50px;
+            }
+            
+            .rating-steps::before {
+                display: none;
+            }
+            
+            .rating-step {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 100px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 42px;
+            }
+            
+            .section {
+                padding: 80px 0;
+            }
+            
+            .section-title {
+                font-size: 36px;
+            }
+            
+            .steps-container,
+            .pricing-cards,
+            .testimonials-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .final-cta {
+                padding: 70px 0;
+            }
+            
+            .final-cta h2 {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .section-title {
+                font-size: 32px;
+            }
+            
+            .tab-btn {
+                padding: 15px 20px;
+                font-size: 16px;
+            }
+            
+            .step-card,
+            .pricing-card,
+            .testimonial-card {
+                padding: 40px 25px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Яркое свечение сверху -->
+    <div class="top-glow"></div>
+    
+    <!-- Анимированный фон -->
+    <div class="animated-bg"></div>
+    <div class="bg-grid"></div>
+    <div class="particles" id="particles"></div>
+    
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-bolt logo-icon"></i>
+                Beta<span>Pulse</span>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="nav-links" id="navLinks">
+                <a href="#" class="active">Стартапам</a>
+                <a href="#">Тестерам</a>
+                <a href="#">Тарифы</a>
+                <a href="#">Кейсы</a>
+                <a href="#">Блог</a>
+                <div class="nav-buttons">
+                    <button class="btn btn-outline">Войти</button>
+                    <button class="btn btn-primary">Регистрация</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Первые тестеры.<br>Качественный фидбек.<br>Рост вашего продукта.</h1>
+                <p>BetaPulse соединяет амбициозные стартапы с профессиональными тестерами. Получайте детальные отчеты или влияйте на развитие технологий первым.</p>
+                
+                <div class="hero-buttons">
+                    <button class="btn btn-primary btn-large">
+                        <i class="fas fa-rocket"></i> Найти тестеров
+                    </button>
+                    <button class="btn btn-secondary btn-large">
+                        <i class="fas fa-user-check"></i> Стать тестером
+                    </button>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number">5,000+</div>
+                        <div class="stat-label">Активных тестеров</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">200+</div>
+                        <div class="stat-label">Протестированных продуктов</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">94%</div>
+                        <div class="stat-label">Довольных стартапов</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">BetaPulse — <span>это просто</span></h2>
+            
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="step-number">1</div>
+                    <h3>Найдите друг друга</h3>
+                    <p>Стартап создает задание. Тестеры откликаются. Платформа автоматически подбирает лучших кандидатов на основе рейтинга и интересов.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="step-number">2</div>
+                    <h3>Протестируйте и дайте фидбек</h3>
+                    <p>Тестеры получают доступ к продукту и заполняют структурированную форму. Стартапы видят все отзывы в удобном дашборде.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="step-number">3</div>
+                    <h3>Станьте лучше</h3>
+                    <p>Стартапы улучшают продукт на основе качественного фидбека. Тестеры зарабатывают рейтинг, бонусы и строят свое портфолио.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tabs Section -->
+    <section class="section tabs-section">
+        <div class="container">
+            <div class="tabs-header">
+                <button class="tab-btn active" data-tab="startups">Я стартап</button>
+                <button class="tab-btn" data-tab="testers">Я тестер</button>
+            </div>
+            
+            <div class="tab-content active" id="startups-tab">
+                <div class="tab-panel">
+                    <div class="tab-image">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="tab-benefits">
+                        <h3>Получайте фидбек, который меняет продукты</h3>
+                        
+                        <div class="benefit-item">
+                            <div class="benefit-icon"><i class="fas fa-check-circle"></i></div>
+                            <div>
+                                <strong>Проверенные тестеры</strong> с рейтингом и историей
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-item">
+                            <div class="benefit-icon"><i class="fas fa-check-circle"></i></div>
+                            <div>
+                                <strong>Экономьте время</strong> на поиске и администрировании
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-item">
+                            <div class="benefit-icon"><i class="fas fa-check-circle"></i></div>
+                            <div>
+                                <strong>Структурированные отчеты</strong> вместо хаоса в чатах
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-item">
+                            <div class="benefit-icon"><i class="fas fa-check-circle"></i></div>
+                            <div>
+                                <strong>Гибкая подписка</strong> под ваш этап развития
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary" style="margin-top: 20px;">
+                            Начать тестирование
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="testers-tab">
+                <div class="tab-panel">
+                    <div class="tab-benefits">
+                        <h3>Влияйте на технологии первым</h3>
+                        
+                        <div class="benefit-item">
+                            <div class="benefit-icon"><i class="fas fa-check-circle"></i></div>
+                            <div>
+                                <strong>Бесплатный доступ</strong> к самым интересным новинкам
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-item">
+                            <div class="benefit-icon"><i class="fas fa-check-circle"></i></div>
+                            <div>
+                                <strong>Зарабатывайте рейтинг и бейджи</strong> за качественную работу
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-item">
+                            <div class="benefit-icon"><i class="fas fa-check-circle"></i></div>
+                            <div>
+                                <strong>Получайте бонусы</strong> от стартапов (мерч, подписки)
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-item">
+                            <div class="benefit-icon"><i class="fas fa-check-circle"></i></div>
+                            <div>
+                                <strong>Стройте портфолио</strong> профессионального тестировщика
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary" style="margin-top: 20px;">
+                            Присоединиться бесплатно
+                        </button>
+                    </div>
+                    
+                    <div class="tab-image">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rating System -->
+    <section class="section rating-system">
+        <div class="container">
+            <h2 class="section-title">Качество, а не количество. <span>Наша система рейтинга.</span></h2>
+            
+            <div class="rating-visualization">
+                <div class="rating-steps">
+                    <div class="rating-step active">
+                        <div class="step-circle"><i class="fas fa-file-alt"></i></div>
+                        <h4>Подробный отчет</h4>
+                    </div>
+                    <div class="rating-step">
+                        <div class="step-circle"><i class="fas fa-star"></i></div>
+                        <h4>Полезность фидбека</h4>
+                    </div>
+                    <div class="rating-step">
+                        <div class="step-circle"><i class="fas fa-clock"></i></div>
+                        <h4>Своевременность</h4>
+                    </div>
+                    <div class="rating-step">
+                        <div class="step-circle"><i class="fas fa-chart-line"></i></div>
+                        <h4>Активность</h4>
+                    </div>
+                    <div class="rating-step">
+                        <div class="step-circle"><i class="fas fa-trophy"></i></div>
+                        <h4>Высокий рейтинг</h4>
+                    </div>
+                </div>
+                
+                <p style="color: var(--text-secondary); font-size: 18px; line-height: 1.7;">Мы гарантируем стартапам, что к их продукту попадут мотивированные эксперты. Ваш рейтинг — это ваша репутация и доступ к самым крутым проектам.</p>
+            </div>
+            
+            <div class="rating-badges">
+                <div class="badge">
+                    <i class="fas fa-search badge-icon"></i>
+                    <span>Детальный аналитик</span>
+                </div>
+                <div class="badge">
+                    <i class="fas fa-bug badge-icon"></i>
+                    <span>Багрепортер-про</span>
+                </div>
+                <div class="badge">
+                    <i class="fas fa-bolt badge-icon"></i>
+                    <span>Первооткрыватель</span>
+                </div>
+                <div class="badge">
+                    <i class="fas fa-crown badge-icon"></i>
+                    <span>Легенда фидбека</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Гибкая подписка <span>для любого этапа</span></h2>
+            
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <div class="plan-name">Базовый</div>
+                    <div class="plan-price">3 000 <span>₽/мес</span></div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> До 10 тестеров в месяц</li>
+                        <li><i class="fas fa-check"></i> 3 активных проекта</li>
+                        <li><i class="fas fa-check"></i> Базовый дашборд</li>
+                        <li><i class="fas fa-check"></i> Стандартные формы фидбека</li>
+                        <li><i class="fas fa-check"></i> Поддержка по email</li>
+                    </ul>
+                    <button class="btn btn-outline">Выбрать план</button>
+                </div>
+                
+                <div class="pricing-card popular">
+                    <div class="popular-badge">Популярный</div>
+                    <div class="plan-name">Про</div>
+                    <div class="plan-price">6 000 <span>₽/мес</span></div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> До 30 тестеров в месяц</li>
+                        <li><i class="fas fa-check"></i> 10 активных проекта</li>
+                        <li><i class="fas fa-check"></i> Расширенная аналитика</li>
+                        <li><i class="fas fa-check"></i> Приоритетный доступ к топ-тестерам</li>
+                        <li><i class="fas fa-check"></i> Кастомизированные формы</li>
+                        <li><i class="fas fa-check"></i> Приоритетная поддержка</li>
+                    </ul>
+                    <button class="btn btn-primary">Выбрать план</button>
+                </div>
+                
+                <div class="pricing-card">
+                    <div class="plan-name">Бизнес</div>
+                    <div class="plan-price">9 000+ <span>₽/мес</span></div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Индивидуальное количество тестеров</li>
+                        <li><i class="fas fa-check"></i> Неограниченные проекты</li>
+                        <li><i class="fas fa-check"></i> API-интеграции</li>
+                        <li><i class="fas fa-check"></i> Кастомизированные формы и отчеты</li>
+                        <li><i class="fas fa-check"></i> Выделенный менеджер</li>
+                        <li><i class="fas fa-check"></i> Стратегические консультации</li>
+                    </ul>
+                    <button class="btn btn-outline">Связаться с нами</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activity Feed -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Прямо сейчас <span>на BetaPulse</span></h2>
+            
+            <div class="activity-feed">
+                <div class="activity-items" id="activityFeed">
+                    <!-- Activity items will be added by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Истории <span>успеха</span></h2>
+            
+            <div class="testimonials-container">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Alexey" alt="Алексей Петров" class="testimonial-avatar">
+                        <div class="testimonial-info">
+                            <h4>Алексей Петров</h4>
+                            <div class="testimonial-role">CEO, FinTech Startup</div>
+                            <div class="testimonial-badge">Стартап</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-text">
+                        Благодаря фидбеку от топ-тестеров BetaPulse мы нашли критические баги до запуска и сэкономили месяцы разработки. Качество отчетов превзошло все ожидания!
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Maria" alt="Мария Смирнова" class="testimonial-avatar">
+                        <div class="testimonial-info">
+                            <h4>Мария Смирнова</h4>
+                            <div class="testimonial-role">Тестировщик, рейтинг "Эксперт"</div>
+                            <div class="testimonial-badge">Тестер</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-text">
+                        Я не только пробую крутые штуки, но и вижу, как мое мнение меняет продукты. Рейтинг — это челлендж, который мотивирует делать качественные обзоры!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Часто задаваемые <span>вопросы</span></h2>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Сколько стоит регистрация для тестеров?
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Регистрация и участие для тестеров полностью бесплатны. Вы можете участвовать в тестированиях, зарабатывать рейтинг и получать бонусы от стартапов без каких-либо платежей.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Как быстро найдутся тестеры для моего проекта?
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        В среднем, первые отклики появляются в течение 2-4 часов после публикации проекта. Для срочных тестирований вы можете использовать функцию "Приоритетный доступ", которая уведомит топ-тестеров о вашем проекте.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Как рассчитывается рейтинг тестера?
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Рейтинг формируется на основе четырех факторов: качество отчета (40%), полезность фидбека по оценке стартапа (30%), своевременность сдачи (20%) и общая активность (10%). Чем выше рейтинг, тем к более интересным проектам получает доступ тестер.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Можно ли изменить тариф в процессе использования?
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Да, вы можете перейти на другой тариф в любой момент. При переходе на более дорогой тариф разница будет списана пропорционально, при переходе на более дешевый — остаток средств будет зачислен на ваш счет.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section">
+        <div class="container">
+            <div class="final-cta">
+                <h2>Готовы запустить свой продукт на новый уровень?</h2>
+                <p>Или стать частью сообщества, которое формирует будущее технологий?</p>
+                
+                <div class="cta-buttons">
+                    <button class="btn btn-primary btn-large">
+                        <i class="fas fa-rocket"></i> Для стартапов
+                    </button>
+                    <button class="btn btn-secondary btn-large">
+                        <i class="fas fa-user-check"></i> Для тестеров
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <a href="#" class="logo">
+                        <i class="fas fa-bolt logo-icon"></i>
+                        Beta<span>Pulse</span>
+                    </a>
+                    <p class="footer-description">Соединяем стартапы с профессиональными тестерами для качественного фидбека и роста продуктов.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-vk"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Стартапам</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Как это работает</a></li>
+                        <li><a href="#">Тарифы</a></li>
+                        <li><a href="#">Кейсы</a></li>
+                        <li><a href="#">Документация</a></li>
+                        <li><a href="#">Стать партнером</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Тестерам</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Как начать</a></li>
+                        <li><a href="#">Система рейтинга</a></li>
+                        <li><a href="#">Бонусы и награды</a></li>
+                        <li><a href="#">Сообщество</a></li>
+                        <li><a href="#">FAQ для тестеров</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Компания</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">О нас</a></li>
+                        <li><a href="#">Блог</a></li>
+                        <li><a href="#">Контакты</a></li>
+                        <li><a href="#">Политика конфиденциальности</a></li>
+                        <li><a href="#">Условия использования</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 BetaPulse. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+            this.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Tab switching functionality
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const tabId = button.getAttribute('data-tab');
+                
+                // Update active tab button
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                // Show active tab content
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                    if (content.id === `${tabId}-tab`) {
+                        content.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // FAQ toggle functionality
+        const faqQuestions = document.querySelectorAll('.faq-question');
+
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const isActive = question.classList.contains('active');
+                
+                // Close all FAQ items
+                faqQuestions.forEach(q => {
+                    q.classList.remove('active');
+                    q.nextElementSibling.classList.remove('active');
+                });
+                
+                // Open clicked item if it wasn't active
+                if (!isActive) {
+                    question.classList.add('active');
+                    answer.classList.add('active');
+                }
+            });
+        });
+
+        // Activity feed data
+        const activities = [
+            { icon: 'fas fa-rocket', text: 'Стартап <strong>FinFlow</strong> только что получил 15 отчетов по новому фичу', time: '5 минут назад' },
+            { icon: 'fas fa-medal', text: 'Тестер <strong>Алексей К.</strong> повысил рейтинг до <strong>Эксперт</strong>', time: '15 минут назад' },
+            { icon: 'fas fa-bug', text: 'В проекте <strong>TaskEase</strong> найдено 8 критических багов', time: '30 минут назад' },
+            { icon: 'fas fa-user-plus', text: 'К платформе присоединились 23 новых тестера', time: '1 час назад' },
+            { icon: 'fas fa-chart-line', text: 'Стартап <strong>HealthTrack</strong> запустил новый раунд тестирования', time: '2 часа назад' }
+        ];
+
+        // Render activity feed
+        const activityFeed = document.getElementById('activityFeed');
+
+        function renderActivityFeed() {
+            activityFeed.innerHTML = '';
+            activities.forEach(activity => {
+                const activityItem = document.createElement('div');
+                activityItem.className = 'activity-item';
+                activityItem.innerHTML = `
+                    <div class="activity-icon">
+                        <i class="${activity.icon}"></i>
+                    </div>
+                    <div class="activity-text">${activity.text}</div>
+                    <div class="activity-time">${activity.time}</div>
+                `;
+                activityFeed.appendChild(activityItem);
+            });
+        }
+
+        renderActivityFeed();
+
+        // Animate rating steps
+        const ratingSteps = document.querySelectorAll('.rating-step');
+        let currentStep = 0;
+
+        function animateRatingSteps() {
+            ratingSteps.forEach(step => step.classList.remove('active'));
+            
+            ratingSteps[currentStep].classList.add('active');
+            currentStep = (currentStep + 1) % ratingSteps.length;
+        }
+
+        // Start animation
+        const ratingInterval = setInterval(animateRatingSteps, 2000);
+
+        // Initialize first step as active
+        ratingSteps[0].classList.add('active');
+
+        // Create particle effects - БОЛЬШЕ частиц как у PayPal
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 150; // Увеличили количество частиц
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                
+                // Разные размеры частиц
+                const sizeType = Math.random();
+                if (sizeType < 0.4) {
+                    particle.classList.add('particle', 'small');
+                } else if (sizeType < 0.7) {
+                    particle.classList.add('particle', 'medium');
+                } else {
+                    particle.classList.add('particle', 'large');
+                }
+                
+                // Разные траектории
+                const animationType = Math.random();
+                if (animationType < 0.33) {
+                    particle.style.animationName = 'float';
+                } else if (animationType < 0.66) {
+                    particle.style.animationName = 'float2';
+                } else {
+                    particle.style.animationName = 'float3';
+                }
+                
+                // Random position
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Random animation delay and duration
+                const delay = Math.random() * 20;
+                const duration = 15 + Math.random() * 20;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                
+                // Разная прозрачность для глубины
+                const opacity = 0.05 + Math.random() * 0.15;
+                particle.style.backgroundColor = `rgba(255, 255, 255, ${opacity})`;
+                
+                // Разные тени для объема
+                particle.style.boxShadow = `0 0 ${3 + Math.random() * 5}px rgba(255, 255, 255, ${opacity * 2})`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        createParticles();
+
+        // CTA button handlers
+        document.querySelectorAll('.btn-primary, .btn-secondary, .btn-outline').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                if (this.textContent.includes('стартап') || this.textContent.includes('Найти тестеров') || this.textContent.includes('Начать тестирование')) {
+                    console.log('Перенаправляем на страницу регистрации для стартапов');
+                    // window.location.href = '/register/startup';
+                } else if (this.textContent.includes('тестер') || this.textContent.includes('Стать тестером') || this.textContent.includes('Присоединиться бесплатно')) {
+                    console.log('Перенаправляем на страницу регистрации для тестеров');
+                    // window.location.href = '/register/tester';
+                } else if (this.textContent.includes('Выбрать план')) {
+                    console.log('Перенаправляем на выбор тарифа');
+                    // window.location.href = '/pricing';
+                } else if (this.textContent.includes('Войти')) {
+                    console.log('Перенаправляем на страницу входа');
+                    // window.location.href = '/login';
+                } else if (this.textContent.includes('Регистрация')) {
+                    console.log('Перенаправляем на страницу выбора типа регистрации');
+                    // window.location.href = '/register';
+                } else if (this.textContent.includes('Связаться с нами')) {
+                    console.log('Открываем форму связи');
+                    // openContactForm();
+                }
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Parallax effect on scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const bgGrid = document.querySelector('.bg-grid');
+            if (bgGrid) {
+                bgGrid.style.transform = `translateY(${scrolled * 0.2}px)`;
+            }
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            const navLinks = document.getElementById('navLinks');
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            
+            if (navLinks.classList.contains('active') && 
+                !navLinks.contains(e.target) && 
+                !mobileMenuBtn.contains(e.target)) {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        });
+
+        // Add active class to nav links on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Load more activities (simulated)
+        function loadMoreActivities() {
+            const moreActivities = [
+                { icon: 'fas fa-code', text: 'Разработчик <strong>Иван М.</strong> исправил 3 бага на основе фидбека', time: '3 часа назад' },
+                { icon: 'fas fa-award', text: 'Стартап <strong>AppFlow</strong> получил награду за лучший UI/UX', time: '5 часов назад' }
+            ];
+            
+            moreActivities.forEach(activity => {
+                const activityItem = document.createElement('div');
+                activityItem.className = 'activity-item';
+                activityItem.innerHTML = `
+                    <div class="activity-icon">
+                        <i class="${activity.icon}"></i>
+                    </div>
+                    <div class="activity-text">${activity.text}</div>
+                    <div class="activity-time">${activity.time}</div>
+                `;
+                activityFeed.appendChild(activityItem);
+            });
+        }
+
+        // Auto-refresh activity feed every 30 seconds
+        setInterval(() => {
+            // In a real app, you would fetch new activities from an API
+            // loadMoreActivities();
+        }, 30000);
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('BetaPulse website loaded successfully!');
+        });
+    </script>
+</body>
+</html>
